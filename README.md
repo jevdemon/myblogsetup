@@ -52,10 +52,14 @@ I've got a third Idno-related repo that adds async Webmention support to Known [
 - `comment-main.tpl.php` - comment form template. Signed-in users get Known's form, visitors get the public form.
 - `toolbar-links.tpl.php` - adds a Linkblog link to the mobile menu.
 - `content-create.tpl.php` - content-type button bar: hides unused types and adds a link-post button.
+- `reading-content.tpl.php` - "Currently Reading" list from a Goodreads shelf, with caching and fallbacks.
+- `about-content.tpl.php` - updated to include the reading list under the bio text.
 
 **docs/**
 - `public-comments.md` - how public, moderated comments work, install, email setup, spam protection.
 - `navigation-and-buttons.md` - mobile menu link and trimmed button bar.
+- `goodreads-sidebar.md` - how the Goodreads-fed sidebar works and what went wrong along the way.
+- `background-webmentions.md` - sending webmentions from a cron job instead of on save.
 
 ## Install steps (additions)
 

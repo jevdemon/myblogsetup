@@ -3,6 +3,7 @@
 <p>I'm a former CTO, Software Developer, Consultant, and Technical and Industry Standards expert.</p>
 <p><a href="https://r2group.ca">Contact or work with me here.</a></p>
 <p>Memento Mori<br>Amor Fati</p>
+<?php include dirname(__FILE__) . '/reading-content.tpl.php'; ?>
 <?php
 $photoDir = $_SERVER['DOCUMENT_ROOT'] . '/blog/gfx/bio-photos/';
 $photoUrlBase = 'https://evdemon.org/blog/gfx/bio-photos/';
