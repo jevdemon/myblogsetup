@@ -41,3 +41,38 @@ I've got a third Idno-related repo that adds async Webmention support to Known [
 
 - TinyMCE editor fails to init ($(...).tinymce is not a function) — hence the custom editor
 - Entity::publish() crashes with "Call to a member function getInput() on false" when called outside a normal page request (no currentPage() set) — hence the stub Page workaround in append-to-post.php
+
+## What's in this repo (additions)
+
+**endpoints/**
+- `anon-comment.php` - public comment form handler. Saves a pending comment outside the web root and emails the owner.
+- `anon-comment-moderate.php` - owner-only approve/delete page for pending comments.
+
+**theme-files/**
+- `comment-main.tpl.php` - comment form template. Signed-in users get Known's form, visitors get the public form.
+- `toolbar-links.tpl.php` - adds a Linkblog link to the mobile menu.
+- `content-create.tpl.php` - content-type button bar: hides unused types and adds a link-post button.
+
+**docs/**
+- `public-comments.md` - how public, moderated comments work, install, email setup, spam protection.
+- `navigation-and-buttons.md` - mobile menu link and trimmed button bar.
+
+## Install steps (additions)
+
+Public comments (details in `docs/public-comments.md`):
+
+1. Copy `endpoints/anon-comment.php` and `endpoints/anon-comment-moderate.php` into the Known folder.
+2. Copy `theme-files/comment-main.tpl.php` to
+   `Themes/<YourTheme>/templates/default/entity/annotations/comment/main.tpl.php`.
+3. In Known admin > Email settings, set a site email address (and SMTP details if needed) and use Test settings.
+4. Submit a test comment in a private window, then approve it from the emailed link.
+
+Menu and buttons (details in `docs/navigation-and-buttons.md`):
+
+1. Copy `theme-files/toolbar-links.tpl.php` to `Themes/<YourTheme>/templates/default/shell/toolbar/links.tpl.php`.
+2. Copy `theme-files/content-create.tpl.php` to `Themes/<YourTheme>/templates/default/content/create.tpl.php`.
+
+## Known upstream gaps these files work around (additions)
+
+- Known only accepts comments from signed-in users, so visitors without accounts cannot comment.
+- The mobile menu has no extension point beyond the empty `shell/toolbar/links` template, which these files use.
